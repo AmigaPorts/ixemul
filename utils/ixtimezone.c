@@ -47,7 +47,11 @@
 #include <sys/time.h>
 #include <proto/exec.h>
 #include <proto/dos.h>
+/* BattClockBase is defined below as the struct Node * of the resource; some
+   NDKs declare it as a struct Library *.  */
+#define __NOLIBBASE__
 #include <proto/battclock.h>
+#undef __NOLIBBASE__
 
 /*
  * Amiga battclock epoch (1978-01-01) to Unix epoch (1970-01-01)
