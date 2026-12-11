@@ -1,3 +1,12 @@
+2026-12-11  Jörgen Johansson
+
+	* utils/ixtimezone.c, utils/amiga.c: Support the NDK 3.2
+	BattClockBase declaration and include the header for RETURN_OK.
+	* utils/Makefile.in: Allow make ZONEINFO= to skip database
+	generation in a cross build. The native default still builds it.
+	Installation requires the database. Distribution also needs zic.
+	Contributed by Bernie Innocenti (PR #7).
+
 2026-12-08  Jörgen Johansson
 
 	* glue/Makefile.in, glue/gen_glue.c: Build gen_glue with
