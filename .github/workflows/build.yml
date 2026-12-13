@@ -1,0 +1,78 @@
+name: Build
+
+# Cross-builds ixemul with the latest m68k-amigaos-gcc release, and uploads
+# the libraries. A pull request is built when it is opened and on every push to
+# it.
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # Its version names the cached toolchain, so a new release replaces it.
+      - name: Find the latest toolchain
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag=$(gh release view -R AmigaPorts/m68k-amigaos-gcc --json tagName -q .tagName)
+          echo "TOOLCHAIN=${tag#v}" >> "$GITHUB_ENV"
+
+      - name: Cache the toolchain
+        id: cache
+        uses: actions/cache@v6
+        with:
+          path: ~/m68k-amigaos-gcc-16.2
+          key: m68k-amigaos-gcc-${{ env.TOOLCHAIN }}-x86_64-linux
+
+      # The release tarball unpacks to the prefix it was built for, under
+      # $HOME, so nothing has to be relocated.
+      - name: Download the toolchain
+        if: steps.cache.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download "v$TOOLCHAIN" -R AmigaPorts/m68k-amigaos-gcc \
+            -p "m68k-amigaos-gcc-$TOOLCHAIN-x86_64-linux.tar.xz"
+          tar -xJf "m68k-amigaos-gcc-$TOOLCHAIN-x86_64-linux.tar.xz" -C "$HOME"
+          rm "m68k-amigaos-gcc-$TOOLCHAIN-x86_64-linux.tar.xz"
+
+      # The compiler's version line also goes on the run's summary page.
+      - name: Add the toolchain to the PATH
+        run: |
+          echo "$HOME/m68k-amigaos-gcc-16.2/bin" >> "$GITHUB_PATH"
+          "$HOME/m68k-amigaos-gcc-16.2/bin/m68k-amigaos-gcc" --version | head -1 |
+            tee -a "$GITHUB_STEP_SUMMARY"
+
+      # GCC 3.3 and later reject the multi-line string literals of the inline
+      # assembly.
+      - name: Split the multi-line strings
+        run: find . -name '*.[ch]' -exec scripts/split-string-literals {} +
+
+      - name: Configure
+        env:
+          CC: m68k-amigaos-gcc
+          AR: m68k-amigaos-ar
+          RANLIB: m68k-amigaos-ranlib
+        run: ./configure --host=m68k-amigaos --build="$(gcc -dumpmachine)"
+
+      # zic is built for the target, so the timezone database can't be
+      # compiled here: ZONEINFO= leaves it out.
+      - name: Build
+        run: make -j"$(nproc)" ZONEINFO=
+
+      - name: Upload the libraries
+        uses: actions/upload-artifact@v7
+        with:
+          name: ixemul
+          path: |
+            library/*/*/*/ixemul.library
+            ixnet/*/*/ixnet.library
