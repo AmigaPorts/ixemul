@@ -205,7 +205,7 @@ struct  __res_state _res = {	/* Resolver state default settings */
 	1                       /* number of name servers */
 };
 int     _res_socket = -1;	/* resolv socket used for communications */
-char *ix_default_wb_window = (char *)-1; /* Default Workbench output window name. */
+char    *ix_default_wb_window = 0; /* Default Workbench output window name. */
 int     errno = 0;		/* error results from the library come in here.. */
 char    *_ctype_;		/* we use a pointer into the library, this is static anyway */
 int     sys_nerr;		/* number of system error codes */
