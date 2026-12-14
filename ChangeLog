@@ -7,9 +7,6 @@
 	output before accessing the file descriptor table. Preserve
 	pr_COS if the open fails.
 
-	* utils/main.c: Store the GUI() return value in status before
-	returning from main(), without changing program semantics.
-
 	* library/mmap.c: Include <strings.h> for the bzero() prototype.
 	No functional changes.
 

@@ -17,11 +17,6 @@
     Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
 */
 
-/* Revision 2.13  2026/12/14  ChatGPT modifications (JJ)
- * Store the GUI return value in status before returning from main().
- * Retain the call structure of the diagnostic build without logging.
- */
-
 /* Revision 2.12  2026/11/15  ChatGPT modifications (JJ)
  * Restore independent physical-block count alongside block size
  * and the I/O multiplier, without changing saved-settings size.
@@ -105,8 +100,7 @@ main(int argc, char *argv[])
     return FAILURE;
   }
 
-  status = GUI();
-  return status;
+  return GUI();
 }
 
 void
