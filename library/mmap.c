@@ -20,6 +20,11 @@
 /*
  * mmap.c,v
  *
+ * Revision 1.5  2026/12/14  ChatGPT modifications (JJ)
+ *
+ *    Include <strings.h> for the bzero() prototype.
+ *    No functional changes.
+ *
  * Revision 1.4  2026/09/05  ChatGPT modifications (JJ)
  *
  *    Match madvise(), mprotect() and msync() return types and argument
@@ -54,6 +59,7 @@
 #include <sys/mman.h>
 #include <unistd.h>
 #include <stdlib.h>
+#include <strings.h>
 #include <limits.h>
 
 extern int read(), write();
