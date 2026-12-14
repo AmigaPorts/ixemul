@@ -33,6 +33,7 @@
 #include <graphics/gfxbase.h>
 #include <intuition/intuitionbase.h>
 #include <exec/libraries.h>
+#include <dos/dos.h>
 #include <proto/exec.h>
 #include <proto/intuition.h>
 #include <proto/gadtools.h>

@@ -56,8 +56,12 @@ POSIXRULES =	America/New_York
 .c.o:
 		$(CC) -c $(OUR_CFLAGS) $<
 
+# The timezone database, which the zic built here compiles; a cross build
+# cannot run it, and skips it with ZONEINFO= on the make command line.
+ZONEINFO =	zoneinfo/GMT
+
 all :		ixprefs ixprefscheck ixtrace ixrun ixtimezone ixstack ixpipe-handler \
-		ixpipe-handler_020-60 ipcs ipcrm tzselect zoneinfo/GMT
+		ixpipe-handler_020-60 ipcs ipcrm tzselect $(ZONEINFO)
 
 ixprefs :	$(IXPREFS_OBJ) getopt.o getopt1.o
 		$(CC) $(OUR_LDFLAGS) -o $@ $^
