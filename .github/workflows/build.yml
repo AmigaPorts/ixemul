@@ -57,9 +57,11 @@ jobs:
       - name: Split the multi-line strings
         run: find . -name '*.[ch]' -exec scripts/split-string-literals {} +
 
+      # m68k-amigaos-gcc links newlib by default; the utils are ixemul
+      # programs, as with GCC 2.95, whose default runtime is ixemul.
       - name: Configure
         env:
-          CC: m68k-amigaos-gcc
+          CC: m68k-amigaos-gcc -mcrt=ixemul
           AR: m68k-amigaos-ar
           RANLIB: m68k-amigaos-ranlib
         run: ./configure --host=m68k-amigaos --build="$(gcc -dumpmachine)"
