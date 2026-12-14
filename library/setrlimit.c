@@ -25,6 +25,11 @@
  *  Revision 1.1  1992/05/14  19:55:40  mwild
  *  Initial revision
  *
+ * Revision 1.1.1.3  2026/12/14  Bernie Innocenti
+ *
+ * Match the setrlimit() definition with its const-qualified
+ * declaration in sys/resource.h. Preserve existing behavior.
+ *
  * Revision 1.1.1.2  2026/06/16  JJ/ChatGPT
  *
  * Updated setrlimit() resource validation to match the complete
@@ -48,7 +53,7 @@
  * be suicidial if it really changed ANY parameters.. */
 
 int
-setrlimit(int resource, struct rlimit *rlp)
+setrlimit(int resource, const struct rlimit *rlp)
 {
   usetup;
 

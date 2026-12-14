@@ -1,4 +1,11 @@
 2026-12-14  Jörgen Johansson
+	* include/sys/resource.h: Include <sys/time.h> and define
+	RLIMIT_NOFILE as an alias for RLIMIT_OFILE.
+	Contributed by Bernie Innocenti (partial PR #8).
+
+	* library/setrlimit.c: Match the const-qualified declaration
+	in sys/resource.h. Preserve existing behavior.
+	Contributed by Bernie Innocenti (partial PR #8).
 
 	* libsrc/crt0.c: Do not interpret the Workbench startup message
 	as an argv vector. Use GetProgramName() when argc is zero.
