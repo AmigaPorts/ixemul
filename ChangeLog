@@ -1,3 +1,18 @@
+2026-12-14  Jörgen Johansson
+
+	* libsrc/crt0.c: Do not interpret the Workbench startup message
+	as an argv vector. Use GetProgramName() when argc is zero.
+
+	* library/_wb_parse.c: Check the result of opening standard
+	output before accessing the file descriptor table. Preserve
+	pr_COS if the open fails.
+
+	* utils/main.c: Store the GUI() return value in status before
+	returning from main(), without changing program semantics.
+
+	* library/mmap.c: Include <strings.h> for the bzero() prototype.
+	No functional changes.
+
 2026-12-11  Jörgen Johansson
 
 	* utils/ixtimezone.c, utils/amiga.c: Support the NDK 3.2
