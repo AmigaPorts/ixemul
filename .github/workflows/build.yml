@@ -69,7 +69,11 @@ jobs:
       # zic is built for the target, so the timezone database can't be
       # compiled here: ZONEINFO= leaves it out.
       - name: Build
-        run: make -j"$(nproc)" ZONEINFO=
+        run: |
+          make -j"$(nproc)" ZONEINFO=
+          cp libsrc/crt0.o libsrc/ixemul-crt0.o
+          rm -f utils/ixprefs
+          make -C utils ixprefs LDFLAGS="-Wl,-t"
 
       - name: Upload the libraries
         uses: actions/upload-artifact@v7
@@ -78,3 +82,4 @@ jobs:
           path: |
             library/*/*/*/ixemul.library
             ixnet/*/*/ixnet.library
+            utils/ixprefs
