@@ -16,6 +16,12 @@
  *  License along with this library; if not, write to the Free
  *  Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  *
+ *  Revision 1.1.1.2  2026/12/14  ChatGPT modifications (JJ)
+ *
+ *  Check the result of opening standard output before accessing the
+ *  file descriptor table. Preserve the existing console setup on
+ *  success and leave pr_COS unchanged if opening standard output fails.
+ *
  *  _wb_parse.c,v 1.1.1.1 1994/04/04 04:30:42 amiga Exp
  *
  *  _wb_parse.c,v
@@ -138,7 +144,8 @@ __ix_wb_parse(struct Process *ThisProcess, struct WBStartup *WBenchMsg,
 	      ThisProcess->pr_CIS = CTOBPTR (u.u_ofile[fd]->f_fh);
 
 	    fd = syscall (SYS_open, "*", 1);
-	    ThisProcess->pr_COS = CTOBPTR (u.u_ofile[fd]->f_fh);
+	    if (fd != -1)
+	      ThisProcess->pr_COS = CTOBPTR (u.u_ofile[fd]->f_fh);
 	    return 1;
 	  }
     }

@@ -1,4 +1,10 @@
 /*
+ * Revision 1.5  2026/12/14  ChatGPT modifications (JJ)
+ *
+ *  Do not interpret the Workbench startup message as an argv vector.
+ *  Use GetProgramName() when argc is zero, preserving the existing
+ *  CLI and constructor/destructor startup paths.
+ *
  * Revision 1.4  2026/11/30  Bernie Innocenti
  *
  *  Modernize multiline assembler strings for modern GCC.
@@ -481,7 +487,7 @@ start_stdio(int argc, char **argv, char **env)
 #endif
 #endif /* not BASECRT0 */
 
-  if (argv[0])
+  if (argc > 0 && argv && argv[0])
     if ((__progname = strrchr(argv[0], '/')))
       __progname++;
     else
