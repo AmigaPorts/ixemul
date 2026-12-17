@@ -304,7 +304,9 @@ install: installdirs $(ixemul-targets)
 	find $(mandir) -type d -name CVS -print | xargs rm -rf
 	mkdir -p $(etcdir)/zoneinfo
 	cp $(srcdir)/utils/*.tab $(etcdir)/zoneinfo
-	(cd utils/zoneinfo && cp -r . $(etcdir)/zoneinfo)
+	if [ -d utils/zoneinfo ]; then \
+		(cd utils/zoneinfo && cp -r . $(etcdir)/zoneinfo); \
+	fi
 
 
 installdirs:	mkinstalldirs
