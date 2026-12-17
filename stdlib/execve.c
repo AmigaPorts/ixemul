@@ -107,7 +107,18 @@ void __unp_select_cleanup_process(void);
 
 static int compatible_startup (void *code, int argc, char **argv);
 static char *quote (char *orig);
-static void volatile on_real_stack (BPTR *segs, char **argv, char **environ, int omask);
+/* GCC 10 and later take [[ ]] attributes in C; GCC 2.95 doesn't inline
+   on_real_stack() anyway. */
+#if __GNUC__ >= 10
+  #define NOINLINE [[gnu::noinline]]
+#else
+  #define NOINLINE
+#endif
+
+/* Not inlined: execve() calls it right after switching to the parent's
+   stack, and it must build its own frame below the new stack pointer, not
+   use execve()'s, which is laid out for the stack it left. */
+NOINLINE static void volatile on_real_stack (BPTR *segs, char **argv, char **environ, int omask);
 
 BPTR dup2_BPTR (int);
 void readargs_kludge (BPTR);
@@ -139,6 +150,7 @@ execve (const char *path, char * const *argv, char * const *environ)
       register BPTR *_segs asm ("d2");
       register char **_argv asm ("d3");
       register char **_environ asm ("d4");
+      register u_int _omask asm ("d5");
 
       /* if we got extra arguments, split them into a 2 el argument vector, and join
        * `argv' */
@@ -228,6 +240,7 @@ execve (const char *path, char * const *argv, char * const *environ)
       _segs = segs;
       _argv = (char **)argv;
       _environ = (char **)environ;
+      _omask = omask;
 
       KPRINTF (("execve: about to call on_real_stack ()\n"));
       if (u.p_vfork_msg)
@@ -235,11 +248,12 @@ execve (const char *path, char * const *argv, char * const *environ)
           me->pr_Task.tc_SPLower = (void *)u.p_vfork_msg->vm_clower;
           me->pr_Task.tc_SPUpper = (void *)u.p_vfork_msg->vm_cupper;
           set_sp ((u_int) u.u_save_sp);
-          /* fool the optimizer... */
-          asm volatile ("" : "=g" (_segs), "=g" (_argv), "=g" (_environ) : "0" (_segs), "1" (_argv), "2" (_environ));
+          /* After the switch, nothing in this frame can be read: the values
+             on_real_stack() needs must stay in their registers. */
+          asm volatile ("" : "+d" (_segs), "+d" (_argv), "+d" (_environ), "+d" (_omask));
           KPRINTF (("execve () restored native sp\n"));
 	}
-      on_real_stack (_segs, _argv, _environ, omask);
+      on_real_stack (_segs, _argv, _environ, _omask);
       /* never reached */
     }
 
