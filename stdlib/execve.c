@@ -21,6 +21,12 @@
 /*
  * execve.c,v
  *
+ * Revision 1.6  2026/12/15  Bernie Innocenti
+ *
+ *  Prevent inlining of on_real_stack() with GCC 10 and later.
+ *  Keep the segment pointer, argv, environ and saved signal mask
+ *  in data registers across the stack switch in execve() (PR #13).
+ *
  * Revision 1.5  2026/12/03  Bernie Innocenti
  *
  *  Use setuser() to detach and restore the task context for modern GCC

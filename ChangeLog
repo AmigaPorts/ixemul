@@ -1,4 +1,12 @@
+2026-12-15  Jörgen Johansson
+
+	* stdlib/execve.c: Prevent inlining of on_real_stack() with
+	GCC 10 and later. Preserve the segment pointer, argv, environ
+	and saved signal mask in data registers across the stack switch.
+	Contributed by Bernie Innocenti (PR #13).
+
 2026-12-14  Jörgen Johansson
+
 	* include/sys/resource.h: Include <sys/time.h> and define
 	RLIMIT_NOFILE as an alias for RLIMIT_OFILE.
 	Contributed by Bernie Innocenti (partial PR #8).
