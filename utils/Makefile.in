@@ -99,13 +99,13 @@ ixtimezone:	ixtimezone.o
 		$(CC) $(OUR_LDFLAGS) -o $@ $^ $(LIBS)
 
 ixpipe-handler:	ixpipe-handler.o
-		$(CC) $(LDFLAGS) $(UTIL_LDFLAGS) -nostdlib -o $@ $? -lc
+		$(CC) $(LDFLAGS) $(UTIL_LDFLAGS) -nostdlib -o $@ $? -lc -lgcc
 
 ixpipe-handler_020-60.o: ixpipe-handler.c
 		$(CC) -c $(OUR_CFLAGS) $(IXPIPE_02060_CFLAGS) -o $@ $<
 
 ixpipe-handler_020-60: ixpipe-handler_020-60.o
-		$(CC) $(LDFLAGS) $(UTIL_LDFLAGS) $(IXPIPE_02060_CFLAGS) -nostdlib -o $@ $? -lc
+		$(CC) $(LDFLAGS) $(UTIL_LDFLAGS) $(IXPIPE_02060_CFLAGS) -nostdlib -o $@ $? -lc -lgcc
 
 ipcs:		ipcs.o
 		$(CC) $(OUR_LDFLAGS) -o $@ $^ $(LIBS)
