@@ -1,3 +1,17 @@
+2026-12-18  Jörgen Johansson
+
+	* config.guess, config.sub, install.sh, mkinstalldirs:
+	Set executable permissions.
+	Contributed by Bernie Innocenti (PR #14).
+
+	* Makefile.in: Skip installation of the generated timezone
+	database when it is not present.
+	Contributed by Bernie Innocenti (PR #14).
+
+	* utils/Makefile.in: Link both ixpipe-handler variants with
+	libgcc for modern GCC compatibility.
+	Contributed by Bernie Innocenti (PR #14).
+
 2026-12-15  Jörgen Johansson
 
 	* stdlib/execve.c: Prevent inlining of on_real_stack() with
